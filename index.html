@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<title>Revisor de Código con IA</title>
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+<div class="sidebar">
+  <h3>Historial</h3>
+
+  <button id="limpiar" onclick="nuevaConversacion()" style="width:100%;margin-bottom:10px;">
+    Nuevo chat
+  </button>
+
+  <div id="historial"></div>
+</div>
+
+<div class="container">
+
+  <h2>Revisor de Código con IA (local)</h2>
+
+  <label>Lenguaje:</label>
+  <br>
+
+  <select id="lenguaje">
+    <option value="JavaScript">JavaScript</option>
+    <option value="TypeScript">TypeScript</option>
+  </select>
+
+  <br><br>
+
+  <label>Modo de análisis:</label>
+  <br>
+
+  <select id="modoAnalisis">
+    <option value="codigo">Código</option>
+    <option value="proyecto">Proyecto completo</option>
+  </select>
+
+  <h3>Análisis</h3>
+
+  <div class="code-compare">
+
+    <!-- BLOQUE ENTRADA -->
+    <div class="code-block">
+
+      <h4>Entrada</h4>
+
+      <!-- MODO CÓDIGO -->
+      <textarea
+        id="codigo"
+        placeholder="Pega tu código aquí"
+      ></textarea>
+
+      <!-- MODO PROYECTO -->
+      <div id="contenedorCarpeta" style="display:none; margin-top:10px;">
+        
+        <button id= "seleccionarCarpeta" onclick="document.getElementById('selectorCarpeta').click()">
+          Seleccionar carpeta
+        </button>
+
+        <p id="infoCarpeta" style="margin-top:5px;color:#aaa;"></p>
+
+      </div>
+
+      <!-- INPUT OCULTO -->
+      <input 
+        type="file" 
+        id="selectorCarpeta" 
+        webkitdirectory 
+        directory 
+        multiple
+        style="display:none;"
+      >
+
+    </div>
+
+    <!-- BLOQUE RESULTADO -->
+    <div class="code-block">
+
+      <h4>Resultado del análisis</h4>
+
+      <div id="resultado" class="output">
+        Aquí aparecerá el análisis de la IA
+      </div>
+
+    </div>
+
+  </div>
+
+  <br>
+
+  <button id="botonAnalizar" onclick="analizarEntrada()">Analizar</button>
+
+  <!-- CHAT -->
+  <div class="chat">
+
+    <h3>Chat con la IA</h3>
+
+    <div id="chatMessages" class="chat-messages"></div>
+
+    <textarea
+      id="chatInput"
+      placeholder="Haz una pregunta..."
+      style="width:80%; height:60px;"
+    ></textarea>
+
+    <button onclick="enviarChat()">Enviar</button>
+
+  </div>
+
+</div>
+
+<script src="./js/app.js"></script>
+
+</body>
